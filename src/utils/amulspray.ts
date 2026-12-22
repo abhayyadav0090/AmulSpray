@@ -100,20 +100,15 @@ export function buildFrameManifest(): number[] {
 export const FRAME_MANIFEST: number[] = buildFrameManifest();
 export const FRAME_TOTAL = FRAME_MANIFEST.length; // 206
 
-function getDefaultBaseUrl(): string {
-  try {
-    const meta = import.meta as unknown as { env?: { BASE_URL?: string } };
-    return meta.env?.BASE_URL ?? '/';
-  } catch {
-    return '/';
-  }
-}
-
 export function getFrameUrl(
   frameNumber: number,
-  baseUrl: string = getDefaultBaseUrl()
+  baseUrl?: string
 ): string {
-  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  // Reference import.meta.env.BASE_URL directly so Vite statically replaces it
+  // during build (e.g. "/AmulSpray/" on GitHub Pages, "/" locally).
+  const viteBase = import.meta.env?.BASE_URL;
+  const rawBase = baseUrl ?? viteBase ?? '/';
+  const normalizedBase = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
   const padded = String(frameNumber).padStart(3, '0');
   return `${normalizedBase}frames/ezgif-frame-${padded}.jpg`;
 }
