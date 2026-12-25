@@ -18,11 +18,6 @@ interface ScrollShowcaseProps {
 
 const PRELOAD_CONCURRENCY = 6;
 const LERP_FACTOR = 0.14;
-const SPLASH_START_FRAME = 90;
-const SPLASH_END_FRAME = 166;
-const SPLASH_START_IDX = Math.max(0, FRAME_MANIFEST.findIndex((f) => f >= SPLASH_START_FRAME));
-const SPLASH_END_IDX = Math.max(SPLASH_START_IDX, FRAME_MANIFEST.findIndex((f) => f >= SPLASH_END_FRAME));
-const SPLASH_SPAN = Math.max(1, SPLASH_END_IDX - SPLASH_START_IDX);
 
 export function ScrollShowcase({ onSkipToShop }: ScrollShowcaseProps) {
   const wrapperRef = useRef<HTMLDivElement | null>(null);
@@ -33,8 +28,8 @@ export function ScrollShowcase({ onSkipToShop }: ScrollShowcaseProps) {
     new Array(FRAME_TOTAL).fill(null)
   );
   const loadedFlagsRef = useRef<boolean[]>(new Array(FRAME_TOTAL).fill(false));
-  const currentIdxRef = useRef<number>(SPLASH_START_IDX);
-  const targetIdxRef = useRef<number>(SPLASH_START_IDX);
+  const currentIdxRef = useRef<number>(0);
+  const targetIdxRef = useRef<number>(0);
   const lastDrawnIdxRef = useRef<number>(-1);
   const rafRef = useRef<number | null>(null);
   const prefersReducedRef = useRef<boolean>(false);
@@ -42,7 +37,7 @@ export function ScrollShowcase({ onSkipToShop }: ScrollShowcaseProps) {
   const audioCtxRef = useRef<AudioContext | null>(null);
   const gainNodeRef = useRef<GainNode | null>(null);
 
-  const [displayIndex, setDisplayIndex] = useState<number>(SPLASH_START_IDX);
+  const [displayIndex, setDisplayIndex] = useState<number>(0);
   const [loadedPct, setLoadedPct] = useState<number>(0);
   const [soundOn, setSoundOn] = useState<boolean>(false);
   const [isScrubbing, setIsScrubbing] = useState<boolean>(false);
@@ -71,16 +66,17 @@ export function ScrollShowcase({ onSkipToShop }: ScrollShowcaseProps) {
     const iw = img.naturalWidth;
     const ih = img.naturalHeight;
 
-    const scale = Math.max(cw / iw, ch / ih) * 1.13;
+    const scale = Math.max(cw / iw, ch / ih) * 1.09;
     const dw = iw * scale;
     const dh = ih * scale;
     const maxShiftX = dw - cw;
-    // Shift image slightly left so the bottom-right corner mark stays cropped out.
+    // Shift image slightly right on wide screens without exposing the left edge,
+    // leaving plenty of right-side crop to hide the bottom-right corner mark.
     const dx =
       cw > 900
-        ? Math.min(0, -maxShiftX * 0.15)
+        ? Math.min(0, -maxShiftX * 0.25)
         : Math.max(-maxShiftX, -maxShiftX * 0.45);
-    const dy = Math.max(ch - dh, Math.min(0, (ch - dh) * 0.08));
+    const dy = Math.max(ch - dh, Math.min(0, (ch - dh) * 0.12));
 
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
@@ -223,7 +219,7 @@ export function ScrollShowcase({ onSkipToShop }: ScrollShowcaseProps) {
         rect.height,
         window.innerHeight
       );
-      targetIdxRef.current = SPLASH_START_IDX + Math.round(progress * SPLASH_SPAN);
+      targetIdxRef.current = progressToFrameIndex(progress, FRAME_TOTAL);
       startRaf();
     };
 
@@ -245,19 +241,18 @@ export function ScrollShowcase({ onSkipToShop }: ScrollShowcaseProps) {
 
   const jumpToFrameNumber = (frameNum: number) => {
     const foundIdx = FRAME_MANIFEST.findIndex((n) => n >= frameNum);
-    const idx = clampFrameIndex(foundIdx >= 0 ? foundIdx : SPLASH_END_IDX);
-    const clampedIdx = Math.max(SPLASH_START_IDX, Math.min(SPLASH_END_IDX, idx));
+    const idx = clampFrameIndex(foundIdx >= 0 ? foundIdx : FRAME_TOTAL - 1);
     const wrapper = wrapperRef.current;
     if (wrapper) {
       const maxScroll = wrapper.offsetHeight - window.innerHeight;
-      const ratio = SPLASH_SPAN > 0 ? (clampedIdx - SPLASH_START_IDX) / SPLASH_SPAN : 0;
+      const ratio = FRAME_TOTAL > 1 ? idx / (FRAME_TOTAL - 1) : 0;
       const targetY = wrapper.offsetTop + maxScroll * ratio;
       window.scrollTo({
         top: targetY,
         behavior: prefersReducedRef.current ? 'auto' : 'smooth',
       });
     }
-    targetIdxRef.current = clampedIdx;
+    targetIdxRef.current = idx;
     startRaf();
   };
 
@@ -348,7 +343,6 @@ export function ScrollShowcase({ onSkipToShop }: ScrollShowcaseProps) {
             className="showcase-canvas"
             data-testid="showcase-canvas"
             data-frame={activeFrameNumber}
-            data-cursor-parallax="12"
             data-loaded-pct={loadedPct}
           />
           <div className="showcase-scrim" aria-hidden="true" />
@@ -357,7 +351,7 @@ export function ScrollShowcase({ onSkipToShop }: ScrollShowcaseProps) {
           <div
             className={`chapter-stage align-${currentChapter.align}`}
             aria-live="polite"
-            data-cursor-parallax="-24"
+            data-cursor-parallax="-20"
           >
             <div className="chapter-card" key={currentChapter.id}>
               <p className="chapter-kicker">
@@ -433,6 +427,24 @@ export function ScrollShowcase({ onSkipToShop }: ScrollShowcaseProps) {
             </div>
 
             <div className="dock-scrubber-group">
+              <label htmlFor="frame-scrubber" className="sr-only">
+                Scrub product animation frame
+              </label>
+              <input
+                id="frame-scrubber"
+                type="range"
+                min={0}
+                max={FRAME_TOTAL - 1}
+                value={displayIndex}
+                onPointerDown={() => setIsScrubbing(true)}
+                onPointerUp={() => setIsScrubbing(false)}
+                onPointerCancel={() => setIsScrubbing(false)}
+                onChange={(e) => handleScrubberChange(Number(e.target.value))}
+                className="dock-scrubber"
+              />
+              <span className="dock-counter" data-testid="frame-counter">
+                {String(displayIndex + 1).padStart(3, '0')} / {FRAME_TOTAL}
+              </span>
               <button
                 type="button"
                 className={`dock-sound-btn ${soundOn ? 'is-on' : ''}`}

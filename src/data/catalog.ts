@@ -18,9 +18,9 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     titlePrefix: 'The Refreshing Taste of',
     titleAccent: 'Real Roses.',
     body: 'Decades of Indian dairy craft paired with the cool, aromatic delicacy of Damask rose extract for a silky glass every morning.',
-    startFrame: 90,
-    endFrame: 109,
-    jumpFrame: 96,
+    startFrame: 28,
+    endFrame: 72,
+    jumpFrame: 30,
     align: 'left',
   },
   {
@@ -30,9 +30,9 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     titlePrefix: 'Nourishing',
     titleAccent: 'Every Home.',
     body: 'Sourced fresh each day from farmer-owned dairy cooperatives across Gujarat, spray-dried quickly to seal in natural creaminess.',
-    startFrame: 110,
-    endFrame: 129,
-    jumpFrame: 118,
+    startFrame: 73,
+    endFrame: 128,
+    jumpFrame: 96,
     align: 'right',
   },
   {
@@ -42,9 +42,9 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     titlePrefix: 'Creamy',
     titleAccent: 'Perfection.',
     body: 'Rich in milk protein, calcium, and vitamin D with zero artificial preservatives — dissolving smoothly in warm or chilled milk.',
-    startFrame: 130,
-    endFrame: 149,
-    jumpFrame: 136,
+    startFrame: 129,
+    endFrame: 185,
+    jumpFrame: 152,
     align: 'right',
   },
   {
@@ -54,9 +54,9 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     titlePrefix: 'An Eternal',
     titleAccent: 'Bond.',
     body: 'Sealed inside a frosted glass jar with an airtight rose-metallic lid to protect aroma, freshness, and delicate floral notes.',
-    startFrame: 150,
-    endFrame: 166,
-    jumpFrame: 162,
+    startFrame: 186,
+    endFrame: 234,
+    jumpFrame: 234,
     align: 'left',
   },
 ];
@@ -69,7 +69,7 @@ export const PRODUCT_PACKS: ProductPack[] = [
     servings: 10,
     basePriceInr: 220,
     description: 'Signature frosted glass jar with airtight rose-tint lid for your countertop.',
-    frameNum: 135,
+    frameNum: 234,
   },
   {
     id: 'tin-500g',
@@ -80,7 +80,7 @@ export const PRODUCT_PACKS: ProductPack[] = [
     compareAtInr: 395,
     tag: 'Most Popular',
     description: 'Protective lined tin built for everyday morning cups and weekend treats.',
-    frameNum: 135,
+    frameNum: 234,
   },
   {
     id: 'twin-1kg',
@@ -91,7 +91,7 @@ export const PRODUCT_PACKS: ProductPack[] = [
     compareAtInr: 790,
     tag: 'Free Delivery',
     description: 'Two sealed 500 g tins to keep a spare fresh in the pantry.',
-    frameNum: 135,
+    frameNum: 234,
   },
   {
     id: 'refill-1kg',
@@ -101,7 +101,7 @@ export const PRODUCT_PACKS: ProductPack[] = [
     basePriceInr: 640,
     compareAtInr: 720,
     description: 'Resealable multi-layer barrier pouch designed to top up your glass jar.',
-    frameNum: 135,
+    frameNum: 234,
   },
 ];
 
