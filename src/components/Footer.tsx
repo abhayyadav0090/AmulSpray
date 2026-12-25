@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { validateEmail } from '../utils/amulspray';
+import { BrandMark } from './BrandMark';
 
 export function Footer() {
   const [email, setEmail] = useState('');
@@ -31,7 +32,8 @@ export function Footer() {
         <div className="footer-grid">
           <div className="footer-brand-col">
             <a href="#story" className="footer-wordmark">
-              Amulspray Rose
+              <BrandMark size={28} />
+              <span>Amulspray Rose</span>
             </a>
             <p className="footer-desc">
               A floral tribute to India&apos;s trusted cooperative dairy

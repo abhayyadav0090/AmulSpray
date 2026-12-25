@@ -191,7 +191,14 @@ textarea:focus-visible {
   gap: 32px;
 }
 
+section[id] {
+  scroll-margin-top: calc(var(--nav-h) + 8px);
+}
+
 .nav-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-display);
   font-size: 1.55rem;
   font-weight: 700;
@@ -200,6 +207,12 @@ textarea:focus-visible {
   white-space: nowrap;
   flex-shrink: 0;
   line-height: 1;
+}
+
+.brand-mark {
+  flex-shrink: 0;
+  border-radius: 7px;
+  box-shadow: 0 2px 8px rgba(181, 18, 80, 0.22);
 }
 
 .nav-links {
@@ -1316,7 +1329,9 @@ textarea:focus-visible {
 }
 
 .footer-wordmark {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-display);
   font-size: 1.75rem;
   font-weight: 700;

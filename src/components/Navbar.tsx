@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { BrandMark } from './BrandMark';
 
 interface NavbarProps {
   bagCount: number;
@@ -8,6 +9,7 @@ interface NavbarProps {
 const NAV_LINKS = [
   { href: '#story', label: 'Story' },
   { href: '#benefits', label: 'Benefits' },
+  { href: '#shop', label: 'Shop' },
   { href: '#nutrition', label: 'Nutrition' },
   { href: '#recipes', label: 'Recipes' },
 ];
@@ -31,7 +33,8 @@ export function Navbar({ bagCount, onOpenBag }: NavbarProps) {
     <header className={`site-nav ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="nav-inner">
         <a href="#story" className="nav-wordmark">
-          Amulspray Rose
+          <BrandMark size={26} />
+          <span>Amulspray Rose</span>
         </a>
 
         <nav className="nav-links" aria-label="Primary navigation">
@@ -92,9 +95,6 @@ export function Navbar({ bagCount, onOpenBag }: NavbarProps) {
               {link.label}
             </a>
           ))}
-          <a href="#shop" className="nav-mobile-link" onClick={handleLinkClick}>
-            Shop Packs
-          </a>
         </nav>
       )}
     </header>

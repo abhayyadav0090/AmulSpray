@@ -1,4 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#b51250" />
-  <text x="32" y="45" text-anchor="middle" font-family="Georgia, serif" font-size="38" font-weight="700" fill="#fff9fa">A</text>
+  <defs>
+    <linearGradient id="rose-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c9185c" />
+      <stop offset="100%" stop-color="#8f0c3e" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#rose-bg)" />
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="none" stroke="#f9bfd3" stroke-opacity="0.35" stroke-width="1.5" />
+  <!-- Outer rose petals -->
+  <path d="M32 13c-9 6-14 14-14 23 0 8.5 6.3 15 14 15s14-6.5 14-15c0-9-5-17-14-23z" fill="#f9bfd3" fill-opacity="0.24" />
+  <path d="M16 26c0 10.5 7 19 16 19s16-8.5 16-19c-4.5 2.5-10 4-16 4s-11.5-1.5-16-4z" fill="#fff9fa" fill-opacity="0.22" />
+  <!-- Central milk droplet -->
+  <path d="M32 16.5C32 16.5 21.5 29.2 21.5 36.8C21.5 42.7 26.2 47.5 32 47.5C37.8 47.5 42.5 42.7 42.5 36.8C42.5 29.2 32 16.5 32 16.5Z" fill="#fff9fa" />
+  <!-- Inner rose petal highlight inside droplet -->
+  <path d="M32 27.5c-2.8 3.6-4.5 6.8-4.5 9.6a4.5 4.5 0 0 0 9 0c0-2.8-1.7-6-4.5-9.6z" fill="#b51250" fill-opacity="0.2" />
 </svg>
