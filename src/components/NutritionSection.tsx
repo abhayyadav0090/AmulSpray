@@ -14,17 +14,21 @@ interface NutritionSectionProps {
 export function NutritionSection({ onShopClick }: NutritionSectionProps) {
   const [mode, setMode] = useState<NutritionViewMode>('per100g');
 
+  const proteinVal = scaleNutritionValue(NUTRITION_ROWS[1].per100g, mode);
+  const calciumVal = scaleNutritionValue(NUTRITION_ROWS[4].per100g, mode);
+  const energyVal = scaleNutritionValue(NUTRITION_ROWS[0].per100g, mode);
+
   const headlineStats =
     mode === 'per100g'
       ? [
-          { value: '22g', label: 'Milk protein per 100 g' },
-          { value: '950mg', label: 'Bone-supporting calcium' },
-          { value: '24', label: 'Essential vitamins & minerals' },
+          { value: `${proteinVal}g`, label: 'Milk protein per 100 g' },
+          { value: `${calciumVal}mg`, label: 'Bone-supporting calcium' },
+          { value: `${energyVal}`, label: 'kcal per 100 g powder' },
         ]
       : [
-          { value: '5.5g', label: `Milk protein per ${PER_SERVING_GRAMS} g scoop` },
-          { value: '238mg', label: `Calcium per ${PER_SERVING_GRAMS} g scoop` },
-          { value: '123', label: 'kcal per prepared serving' },
+          { value: `${proteinVal}g`, label: `Milk protein per ${PER_SERVING_GRAMS} g scoop` },
+          { value: `${calciumVal}mg`, label: `Calcium per ${PER_SERVING_GRAMS} g scoop` },
+          { value: `${energyVal}`, label: `kcal per ${PER_SERVING_GRAMS} g serving` },
         ];
 
   return (

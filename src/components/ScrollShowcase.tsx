@@ -343,6 +343,7 @@ export function ScrollShowcase({ onSkipToShop }: ScrollShowcaseProps) {
             className="showcase-canvas"
             data-testid="showcase-canvas"
             data-frame={activeFrameNumber}
+            data-cursor-parallax="12"
             data-loaded-pct={loadedPct}
           />
           <div className="showcase-scrim" aria-hidden="true" />
@@ -351,6 +352,7 @@ export function ScrollShowcase({ onSkipToShop }: ScrollShowcaseProps) {
           <div
             className={`chapter-stage align-${currentChapter.align}`}
             aria-live="polite"
+            data-cursor-parallax="-24"
           >
             <div className="chapter-card" key={currentChapter.id}>
               <p className="chapter-kicker">

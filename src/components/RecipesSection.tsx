@@ -48,7 +48,7 @@ export function RecipesSection({ onQuickAddPack }: RecipesSectionProps) {
         </div>
 
         <div className="recipe-layout">
-          <div className="recipe-photo-wrap">
+          <div className="recipe-photo-wrap" data-cursor-parallax="-18">
             {!failedImages[activeRecipe.id] ? (
               <img
                 key={activeRecipe.id}
@@ -70,7 +70,7 @@ export function RecipesSection({ onQuickAddPack }: RecipesSectionProps) {
             )}
           </div>
 
-          <div className="recipe-details">
+          <div className="recipe-details" data-cursor-parallax="10">
             <p className="recipe-meta">
               <span>{activeRecipe.prepTime}</span>
               <span aria-hidden="true">·</span>

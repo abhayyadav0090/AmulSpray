@@ -50,7 +50,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
   {
     id: 'chapter-4',
     label: '04. Heritage Jar',
-    eyebrow: 'Trusted Since 1955',
+    eyebrow: 'Amul Legacy · Since 1946',
     titlePrefix: 'An Eternal',
     titleAccent: 'Bond.',
     body: 'Sealed inside a frosted glass jar with an airtight rose-metallic lid to protect aroma, freshness, and delicate floral notes.',
@@ -133,14 +133,14 @@ export const BENEFIT_HIGHLIGHTS = [
 ];
 
 export const NUTRITION_ROWS: NutritionRow[] = [
-  { nutrient: 'Energy', per100g: 492, unit: 'kcal', dailyValuePct100g: 25 },
+  { nutrient: 'Energy', per100g: 450, unit: 'kcal', dailyValuePct100g: 23 },
   { nutrient: 'Protein', per100g: 22.0, unit: 'g', dailyValuePct100g: 44 },
-  { nutrient: 'Carbohydrates', per100g: 55.2, unit: 'g', dailyValuePct100g: 20 },
-  { nutrient: 'Total Fat', per100g: 18.0, unit: 'g', dailyValuePct100g: 26 },
-  { nutrient: 'Calcium', per100g: 950, unit: 'mg', dailyValuePct100g: 95 },
-  { nutrient: 'Phosphorus', per100g: 740, unit: 'mg', dailyValuePct100g: 74 },
-  { nutrient: 'Vitamin A', per100g: 480, unit: 'mcg', dailyValuePct100g: 53 },
-  { nutrient: 'Vitamin D', per100g: 9.2, unit: 'mcg', dailyValuePct100g: 61 },
+  { nutrient: 'Carbohydrates', per100g: 50.0, unit: 'g', dailyValuePct100g: 18 },
+  { nutrient: 'Total Fat', per100g: 18.0, unit: 'g', dailyValuePct100g: 28 },
+  { nutrient: 'Calcium', per100g: 250, unit: 'mg', dailyValuePct100g: 25 },
+  { nutrient: 'Phosphorus', per100g: 200, unit: 'mg', dailyValuePct100g: 20 },
+  { nutrient: 'Vitamin A', per100g: 350, unit: 'mcg', dailyValuePct100g: 39 },
+  { nutrient: 'Vitamin D', per100g: 7.5, unit: 'mcg', dailyValuePct100g: 50 },
 ];
 
 export interface RecipeItem {

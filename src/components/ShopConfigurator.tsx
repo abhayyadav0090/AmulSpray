@@ -49,7 +49,7 @@ export function ShopConfigurator({ onAddToBag }: ShopConfiguratorProps) {
         </div>
 
         <div className="shop-grid">
-          <div className="shop-visual">
+          <div className="shop-visual" data-cursor-parallax="-20">
             {!previewErr ? (
               <img
                 src={getFrameUrl(selectedPack.frameNum)}
@@ -71,7 +71,7 @@ export function ShopConfigurator({ onAddToBag }: ShopConfiguratorProps) {
             </div>
           </div>
 
-          <div className="shop-panel">
+          <div className="shop-panel" data-cursor-parallax="10">
             <div className="shop-panel-top">
               <div>
                 <h3 className="shop-product-name">{selectedPack.name}</h3>

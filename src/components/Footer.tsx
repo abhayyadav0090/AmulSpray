@@ -36,8 +36,8 @@ export function Footer() {
               <span>Amulspray Rose</span>
             </a>
             <p className="footer-desc">
-              A floral tribute to India&apos;s trusted cooperative dairy
-              heritage since 1955.
+              A floral tribute to Amul&apos;s trusted cooperative dairy heritage
+              from Anand, Gujarat — empowering village farmers since 1946.
             </p>
           </div>
 
@@ -90,8 +90,8 @@ export function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} Amulspray Rose Nurture.</p>
-          <p>Anand, Gujarat · Cooperative dairy craft.</p>
+          <p>© {new Date().getFullYear()} Amulspray Rose Nurture · Amul Concept Showcase.</p>
+          <p>Amul Dairy Road, Anand, Gujarat 388001 · GCMMF Cooperative Legacy.</p>
         </div>
       </div>
     </footer>

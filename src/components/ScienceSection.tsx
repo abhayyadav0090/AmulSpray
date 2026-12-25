@@ -20,7 +20,7 @@ export function ScienceSection() {
         </div>
 
         <div className="science-split">
-          <div className="science-media-card">
+          <div className="science-media-card" data-cursor-parallax="-18">
             {!imgError ? (
               <img
                 src={INGREDIENTS_IMAGE}
@@ -43,7 +43,7 @@ export function ScienceSection() {
             </div>
           </div>
 
-          <div className="benefits-list">
+          <div className="benefits-list" data-cursor-parallax="10">
             {BENEFIT_HIGHLIGHTS.map((item) => (
               <article key={item.number} className="benefit-row">
                 <span className="benefit-num">{item.number}</span>

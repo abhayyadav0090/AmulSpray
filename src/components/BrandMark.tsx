@@ -1,8 +1,15 @@
+import { useId } from 'react';
+
 interface BrandMarkProps {
   size?: number;
 }
 
-export function BrandMark({ size = 28 }: BrandMarkProps) {
+export function BrandMark({ size = 30 }: BrandMarkProps) {
+  const uid = useId().replace(/:/g, '');
+  const deepId = `rose-deep-${uid}`;
+  const softId = `rose-soft-${uid}`;
+  const dropId = `milk-drop-${uid}`;
+
   return (
     <svg
       width={size}
@@ -12,35 +19,41 @@ export function BrandMark({ size = 28 }: BrandMarkProps) {
       aria-hidden="true"
       className="brand-mark"
     >
-      <rect width="64" height="64" rx="15" fill="#b51250" />
-      <rect
-        x="2"
-        y="2"
-        width="60"
-        height="60"
-        rx="13"
-        stroke="#f9bfd3"
-        strokeOpacity="0.4"
-        strokeWidth="1.5"
+      <defs>
+        <linearGradient id={deepId} x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#d41e63" />
+          <stop offset="100%" stopColor="#870a39" />
+        </linearGradient>
+        <linearGradient id={softId} x1="8" y1="20" x2="56" y2="50" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#f5b8cd" />
+          <stop offset="100%" stopColor="#db6892" />
+        </linearGradient>
+        <linearGradient id={dropId} x1="32" y1="18" x2="32" y2="48" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#ffffff" />
+          <stop offset="100%" stopColor="#fde8ef" />
+        </linearGradient>
+      </defs>
+      <path d="M32 54C16 51 7 39 9 24c6 2 11 7 14 14" fill={`url(#${softId})`} opacity="0.9" />
+      <path d="M32 54c16-3 25-15 23-30-6 2-11 7-14 14" fill={`url(#${softId})`} opacity="0.9" />
+      <path
+        d="M32 10c-11 8-17 18-16 29 1 9 8 15 16 15s15-6 16-15c1-11-5-21-16-29z"
+        fill={`url(#${deepId})`}
       />
       <path
-        d="M32 13c-9 6-14 14-14 23 0 8.5 6.3 15 14 15s14-6.5 14-15c0-9-5-17-14-23z"
-        fill="#f9bfd3"
-        fillOpacity="0.24"
+        d="M18 32c3 9 8 15 14 17 6-2 11-8 14-17-4 4-9 6-14 6s-10-2-14-6z"
+        fill="#6f062d"
+        opacity="0.35"
       />
       <path
-        d="M16 26c0 10.5 7 19 16 19s16-8.5 16-19c-4.5 2.5-10 4-16 4s-11.5-1.5-16-4z"
-        fill="#fff9fa"
-        fillOpacity="0.22"
+        d="M32 19.5C32 19.5 23.5 30.2 23.5 36.6C23.5 41.3 27.3 45 32 45C36.7 45 40.5 41.3 40.5 36.6C40.5 30.2 32 19.5 32 19.5Z"
+        fill={`url(#${dropId})`}
       />
       <path
-        d="M32 16.5C32 16.5 21.5 29.2 21.5 36.8C21.5 42.7 26.2 47.5 32 47.5C37.8 47.5 42.5 42.7 42.5 36.8C42.5 29.2 32 16.5 32 16.5Z"
-        fill="#fff9fa"
-      />
-      <path
-        d="M32 27.5c-2.8 3.6-4.5 6.8-4.5 9.6a4.5 4.5 0 0 0 9 0c0-2.8-1.7-6-4.5-9.6z"
-        fill="#b51250"
-        fillOpacity="0.22"
+        d="M29.2 31.2c-1.1 1.8-1.7 3.6-1.5 5.2"
+        stroke="#d41e63"
+        strokeOpacity="0.28"
+        strokeWidth="1.6"
+        strokeLinecap="round"
       />
     </svg>
   );

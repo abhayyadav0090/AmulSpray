@@ -211,8 +211,7 @@ section[id] {
 
 .brand-mark {
   flex-shrink: 0;
-  border-radius: 7px;
-  box-shadow: 0 2px 8px rgba(181, 18, 80, 0.22);
+  filter: drop-shadow(0 2px 6px rgba(181, 18, 80, 0.18));
 }
 
 .nav-links {
@@ -989,8 +988,8 @@ section[id] {
 
 .shop-panel {
   background: var(--bg-surface);
-  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
+  box-shadow: 0 20px 52px rgba(64, 15, 36, 0.06);
   padding: 32px;
   display: flex;
   flex-direction: column;
@@ -1840,5 +1839,55 @@ section[id] {
 
   .newsletter-form {
     flex-direction: column;
+  }
+}
+
+/* ── Modern cursor halo & parallax polish ─────────────── */
+[data-cursor-parallax] {
+  will-change: transform;
+}
+
+.showcase-canvas {
+  transform: scale(1.025);
+}
+
+.cursor-halo {
+  position: fixed;
+  top: -18px;
+  left: -18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(181, 18, 80, 0.42);
+  background: rgba(181, 18, 80, 0.05);
+  pointer-events: none;
+  z-index: 120;
+  opacity: 0;
+  transition: opacity 0.25s ease, width 0.25s var(--ease-settle),
+    height 0.25s var(--ease-settle), top 0.25s var(--ease-settle),
+    left 0.25s var(--ease-settle), border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.cursor-halo.is-visible {
+  opacity: 1;
+}
+
+.cursor-halo.is-active {
+  top: -26px;
+  left: -26px;
+  width: 52px;
+  height: 52px;
+  border-color: rgba(181, 18, 80, 0.65);
+  background: rgba(181, 18, 80, 0.09);
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-halo {
+    display: none;
+  }
+
+  .showcase-canvas {
+    transform: none;
   }
 }

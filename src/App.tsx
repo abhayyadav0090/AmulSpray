@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { BagDrawer } from './components/BagDrawer';
 import { Footer } from './components/Footer';
+import { MotionEffects } from './components/MotionEffects';
 import { Navbar } from './components/Navbar';
 import { NutritionSection } from './components/NutritionSection';
 import { RecipesSection } from './components/RecipesSection';
@@ -93,6 +94,7 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <MotionEffects />
       <Navbar bagCount={summary.itemCount} onOpenBag={() => setDrawerOpen(true)} />
 
       <main>
