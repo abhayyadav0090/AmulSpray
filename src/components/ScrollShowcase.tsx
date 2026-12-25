@@ -338,6 +338,15 @@ export function ScrollShowcase({ onSkipToShop }: ScrollShowcaseProps) {
         aria-label="Amulspray Rose visual story"
       >
         <div className="showcase-sticky">
+          <div className="ambient-petals" aria-hidden="true">
+            <span className="ambient-petal p1" />
+            <span className="ambient-petal p2" />
+            <span className="ambient-petal p3" />
+            <span className="ambient-petal p4" />
+            <span className="ambient-petal p5" />
+            <span className="ambient-petal p6" />
+          </div>
+
           <canvas
             ref={canvasRef}
             className="showcase-canvas"
