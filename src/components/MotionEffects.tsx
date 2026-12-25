@@ -27,6 +27,34 @@ export function MotionEffects() {
 
     // 2. GSAP ScrollTrigger editorial entrance & nutrition bar motion
     const ctx = gsap.context(() => {
+      gsap.from('.hero-copy > *', {
+        y: 22,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
+
+      gsap.from('.hero-media-frame', {
+        scale: 0.94,
+        opacity: 0,
+        duration: 0.95,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
+
+      gsap.to('.hero-media-img', {
+        yPercent: -8,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.hero-editorial',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
+
       gsap.utils.toArray<HTMLElement>('.section-head, .recipes-header, .nutrition-top').forEach((el) => {
         gsap.from(el, {
           y: 26,

@@ -38,7 +38,7 @@ export function NutritionSection({ onShopClick }: NutritionSectionProps) {
           <div>
             <p className="section-kicker kicker-light">Nutritional Profile</p>
             <h2 className="section-title title-light">
-              Balanced nourishment, <em>measured clearly.</em>
+              Nutrition per 100 g &amp; per 25 g scoop.
             </h2>
           </div>
 

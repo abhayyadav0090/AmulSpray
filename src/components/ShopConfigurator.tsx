@@ -38,7 +38,7 @@ export function ShopConfigurator({ onAddToBag }: ShopConfiguratorProps) {
         <div className="section-head">
           <p className="section-kicker">Direct From Anand</p>
           <h2 className="section-title">
-            Choose your <em>Amulspray Rose</em> pack.
+            Choose your Amulspray Rose pack.
           </h2>
           <p className="section-lead">
             Free standard delivery on orders over{' '}

@@ -10,7 +10,7 @@ export function ScienceSection() {
         <div className="section-head">
           <p className="section-kicker">Craft &amp; Purity</p>
           <h2 className="section-title">
-            Quietly engineered for <em>everyday vitality.</em>
+            Spray-dried cooperative milk meets real Damask rose.
           </h2>
           <p className="section-lead">
             Amulspray Rose Nurture pairs spray-dried cooperative dairy with

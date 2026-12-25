@@ -6,7 +6,7 @@ import { Navbar } from './components/Navbar';
 import { NutritionSection } from './components/NutritionSection';
 import { RecipesSection } from './components/RecipesSection';
 import { ScienceSection } from './components/ScienceSection';
-import { ScrollShowcase } from './components/ScrollShowcase';
+import { HeroShowcase } from './components/HeroShowcase';
 import { ShopConfigurator } from './components/ShopConfigurator';
 import {
   calculateCartSummary,
@@ -98,7 +98,7 @@ export default function App() {
       <Navbar bagCount={summary.itemCount} onOpenBag={() => setDrawerOpen(true)} />
 
       <main>
-        <ScrollShowcase onSkipToShop={handleScrollToShop} />
+        <HeroShowcase onShopClick={handleScrollToShop} />
         <ScienceSection />
         <NutritionSection onShopClick={handleScrollToShop} />
         <ShopConfigurator onAddToBag={handleAddToBag} />

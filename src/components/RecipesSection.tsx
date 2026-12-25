@@ -21,7 +21,7 @@ export function RecipesSection({ onQuickAddPack }: RecipesSectionProps) {
           <div>
             <p className="section-kicker">Kitchen Journal</p>
             <h2 className="section-title">
-              Three ways to pour <em>real rose.</em>
+              Three everyday rose pours.
             </h2>
           </div>
 

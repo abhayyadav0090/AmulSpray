@@ -69,7 +69,7 @@ export const PRODUCT_PACKS: ProductPack[] = [
     servings: 10,
     basePriceInr: 220,
     description: 'Signature frosted glass jar with airtight rose-tint lid for your countertop.',
-    frameNum: 234,
+    frameNum: 135,
   },
   {
     id: 'tin-500g',
@@ -80,7 +80,7 @@ export const PRODUCT_PACKS: ProductPack[] = [
     compareAtInr: 395,
     tag: 'Most Popular',
     description: 'Protective lined tin built for everyday morning cups and weekend treats.',
-    frameNum: 234,
+    frameNum: 135,
   },
   {
     id: 'twin-1kg',
@@ -91,7 +91,7 @@ export const PRODUCT_PACKS: ProductPack[] = [
     compareAtInr: 790,
     tag: 'Free Delivery',
     description: 'Two sealed 500 g tins to keep a spare fresh in the pantry.',
-    frameNum: 234,
+    frameNum: 135,
   },
   {
     id: 'refill-1kg',
@@ -101,7 +101,7 @@ export const PRODUCT_PACKS: ProductPack[] = [
     basePriceInr: 640,
     compareAtInr: 720,
     description: 'Resealable multi-layer barrier pouch designed to top up your glass jar.',
-    frameNum: 234,
+    frameNum: 135,
   },
 ];
 
